@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occasion-Based Product Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <span class="logo-icon">🔮</span>
+                <h1 class="logo-text">Occasion<span>Recommend</span></h1>
+            </div>
+            <p class="tagline">100% Free & Local Hybrid AI Recommendation Engine combining keyword rules, vector similarity, and Cross-Encoder re-scoring</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section card">
+            <div class="search-box-wrapper">
+                <div class="search-input-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="occasion-input" placeholder="What's the occasion? (e.g. Birthday gift, Diwali hamper, Wedding celebration...)" autofocus autocomplete="off">
+                    <button id="clear-search-btn" class="clear-btn hidden">&times;</button>
+                </div>
+                <button id="search-btn" class="btn btn-primary">Find Recommendations</button>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="quick-suggestions">
+                <span class="suggestions-label">Popular Occasions:</span>
+                <div id="chips-container" class="chips-container">
+                    <!-- Dynamic Chips -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Info Dashboard -->
+        <section class="pipeline-dashboard">
+            <div class="pipeline-step active" id-step="keywords">
+                <span class="step-badge">1</span>
+                <span class="step-name">Keyword Matching</span>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step active" id-step="embeddings">
+                <span class="step-badge">2</span>
+                <span class="step-name">Vector Embedding Similarity</span>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step active" id-step="crossencoder">
+                <span class="step-badge">3</span>
+                <span class="step-name">Cross-Encoder Re-scoring</span>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="results-container">
+            <!-- Loading State -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Generating local recommendations...</p>
+                <p class="loader-detail">Running hybrid search scoring pipeline</p>
+            </div>
+
+            <!-- Empty / Error / Initial State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">🎁</div>
+                <h3 id="empty-title">Discover the Perfect Gifts</h3>
+                <p id="empty-message">Type an occasion above or click one of the popular tags to see intelligent recommendations ranked by AI.</p>
+            </div>
+
+            <!-- Results Grid -->
+            <div id="products-grid" class="products-grid hidden">
+                <!-- Dynamic Product Cards -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AI/ML Occasion Recommendation System assignment &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="details-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button id="close-modal-btn" class="modal-close-btn">&times;</button>
+            <div class="modal-content">
+                <div class="modal-gallery">
+                    <img id="modal-product-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <div class="modal-header-info">
+                        <span id="modal-product-brand" class="modal-brand"></span>
+                        <h2 id="modal-product-name" class="modal-title"></h2>
+                        <span id="modal-product-category" class="category-badge"></span>
+                    </div>
+
+                    <div class="modal-pricing-section">
+                        <span id="modal-product-price" class="modal-price"></span>
+                        <span id="modal-product-discount" class="discount-pill"></span>
+                    </div>
+
+                    <div class="modal-pipeline-info card">
+                        <div class="modal-metric-row">
+                            <span class="metric-label">Relevance Fit:</span>
+                            <span id="modal-relevance-score" class="metric-value text-glow"></span>
+                        </div>
+                        <div class="modal-metric-row">
+                            <span class="metric-label">Occasion Boost:</span>
+                            <span id="modal-occasion-boost" class="metric-value"></span>
+                        </div>
+                        <div class="modal-metric-row">
+                            <span class="metric-label">Scoring Method:</span>
+                            <span id="modal-scoring-method" class="method-tag"></span>
+                        </div>
+                        <div class="ai-rationale-box">
+                            <strong>🤖 AI Recommendation Reason:</strong>
+                            <p id="modal-ai-reason"></p>
+                        </div>
+                    </div>
+
+                    <div class="modal-description-section">
+                        <h3>Description</h3>
+                        <p id="modal-product-description"></p>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn btn-primary full-width">Add to Occasion Basket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
